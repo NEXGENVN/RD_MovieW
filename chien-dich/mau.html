@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trang đích mẫu của bản xem thử · Rạp Đêm</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:#0B0B0D;color:#F5F5F5;font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 24px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:20px;padding-bottom:20px}
+.brand{font-weight:700;font-size:15px;letter-spacing:0.28em;color:#F4C453}
+.demo{padding:4px 10px;border-radius:999px;border:1px dashed rgba(244,196,83,0.6);font-size:12px;font-weight:600;color:#F4C453}
+main{flex:1;display:flex;align-items:center;padding:32px 0 48px}
+.card{padding:28px;border-radius:16px;background:#18181C;border:1px solid rgba(245,245,245,0.12)}
+.k{font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#F4C453}
+h1{margin:10px 0 0;font-size:clamp(28px,5vw,40px);line-height:1.2;font-weight:800;overflow-wrap:anywhere}
+p{margin:12px 0 0;color:rgba(245,245,245,0.86)}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:24px 0 0;padding-top:20px;border-top:1px dashed rgba(245,245,245,0.2);font-size:15px}
+dt{color:#A9A9B2}
+dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.back{margin-top:24px;font-size:15px;color:#A9A9B2}
+footer{padding:20px 0 28px;border-top:1px solid rgba(245,245,245,0.12);font-size:13px;color:#A9A9B2}
+@media (max-width:560px){.wrap{padding:0 16px}.card{padding:20px}dl{grid-template-columns:minmax(0,1fr);gap:2px 0}dd{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<header class="wrap top"><span class="brand">RẠP ĐÊM</span><span class="demo">Trang đích mẫu của bản xem thử</span></header>
+<main><div class="wrap"><div class="card">
+<div class="k">Chiến dịch thử</div>
+<h1 id="name">Trang đích mẫu</h1>
+<p>Đây là trang đích mẫu dùng chung cho các chiến dịch thử của bản xem thử Rạp Đêm. Khi có chiến dịch thật, quảng cáo sẽ mở trang của nhà quảng cáo theo URL đã được duyệt.</p>
+<dl>
+<dt>Mã chiến dịch (utm_campaign)</dt><dd id="camp">không có</dd>
+<dt>Vị trí bấm (utm_content)</dt><dd id="pos">không có</dd>
+<dt>Nguồn (utm_source)</dt><dd id="src">không có</dd>
+<dt>Kênh (utm_medium)</dt><dd id="med">không có</dd>
+</dl>
+<p class="back">Xem xong, bạn quay lại thẻ Rạp Đêm để xem tiếp phim đang dở.</p>
+</div></div></main>
+<footer><div class="wrap">Trang đích minh họa đi kèm bản xem thử Rạp Đêm. Nhãn hàng, sản phẩm và ưu đãi không có thật; trang không ghi nhận đăng ký hay dữ liệu nào.</div></footer>
+<script>
+(function () {
+  // Tên chiến dịch thử (khớp bảng CAMP trong src/d.js). Trang chỉ hiển thị lại bốn tham số đo lường để QA đối chiếu.
+  var NAME = {
+    'combo-bap-nuoc': 'Combo bắp nước giao đêm', 'the-hoan-tien': 'Thẻ hoàn tiền giải trí', 'soundbar': 'Soundbar rạp tại gia',
+    'goi-data-4k': 'Gói data xem phim 4K', 'do-an-khuya': 'Đồ ăn khuya miễn phí giao', 'man-hinh-oled': 'Màn hình OLED 4K',
+    'vi-dien-tu': 'Ví điện tử một chạm', 'mua-phim-he': 'Mùa phim hè cùng nhãn hàng'
+  };
+  var q = new URLSearchParams(location.search);
+  function val(k, re) { var v = q.get(k) || ''; return re.test(v) ? v : ''; }
+  var camp = val('utm_campaign', /^[a-z0-9-]{1,40}$/), pos = val('utm_content', /^[A-Z0-9]{1,10}$/), src = val('utm_source', /^[a-z0-9_-]{1,20}$/i), med = val('utm_medium', /^[a-z0-9_-]{1,20}$/i);
+  function put(id, v) { if (v) document.getElementById(id).textContent = v; }
+  put('camp', camp); put('pos', pos); put('src', src); put('med', med);
+  if (NAME[camp]) document.getElementById('name').textContent = NAME[camp];
+  var H = document.documentElement;
+  H.setAttribute('data-utm-campaign', camp); H.setAttribute('data-utm-content', pos); H.setAttribute('data-utm-source', src); H.setAttribute('data-utm-medium', med);
+})();
+</script>
+</body>
+</html>
